@@ -205,7 +205,12 @@ _Finally you can run : \
 ```docker-compose up```
 
 # By using Portainer Templates
-_First you need to create the template, by going through **Templates > Custom > Add Custom Template**. Then in the **Web Editor** past the following docker compose : 
+_First you need to create the template, by going through **Templates > Custom > Add Custom Template**. \
+
+<img width="817" alt="image" src="https://github.com/user-attachments/assets/51d3fa8a-1f00-40a6-b2d8-4e1c5cedcd27" />
+<br><br>
+ Then in the **Web Editor** past the following docker compose : <br> <br>
+
 ```
 services:
   init:
@@ -297,4 +302,6 @@ networks:
 Set up the your template title and description, and then the docker compose variables name, description and default value in **Variable definition**.
 Set up the **Access Control** and then you can press **Create custom template**. \
 <br>
-You can now create your stack by going through **Templates > Custom > GraphDB**.
+You can now create your stack by going through **Templates > Custom > GraphDB**. \
+<br>
+<img width="424" alt="image" src="https://github.com/user-attachments/assets/521b344b-c5d3-4855-9503-25ef4508682e" />
