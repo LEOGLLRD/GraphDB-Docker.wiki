@@ -1,5 +1,6 @@
+# Import the project
 
-# By cloning the repository
+## By cloning the repository
 _First clone the repository locally : \
 ```git clone https://github.com/LEOGLLRD/GraphDB-Docker.git``` \
 Or download it : [GraphDB-Docker](https://github.com/LEOGLLRD/GraphDB-Docker/archive/refs/heads/several-services-dockercompose.zip) \
@@ -7,111 +8,11 @@ Or download it : [GraphDB-Docker](https://github.com/LEOGLLRD/GraphDB-Docker/arc
 _Create the volume that will be used for the project : \
 ```docker volume create [VOLUME_NAME]``` \
 <br>
-_Then modify the variables in the python service : NUMBER_OF_USERS, NEW_USERS_PATTERN, and VOLUME_NAME
-```
-services:
-  init:
-    build:
-      dockerfile: Dockerfile-init
-    volumes:
-      - shared-volume:/shared-volume
-    networks:
-      - graphdbnetwork
-
-
-  graphdb:
-    build:
-      dockerfile: Dockerfile-graphdb
-    ports:
-      - "0:7200"
-    volumes:
-      - type: volume
-        source: shared-volume
-        target: /graphdb-project
-        volume:
-          subpath: graphdb-project
-
-    container_name: "graphdb"
-    networks:
-      - graphdbnetwork
-    depends_on:
-      - init
-
-  python:
-    build:
-      dockerfile: Dockerfile-python
-    volumes:
-      - type: volume
-        source: shared-volume
-        target: /graphdb-project
-        volume:
-          subpath: graphdb-project
-    container_name: "python"
-    ports:
-      - "0:8000"
-    networks:
-      - graphdbnetwork
-    environment:
-      PYTHONUNBUFFERED: 1
-      NUMBER_OF_USERS: [NUMBER_OF_USERS]
-      NEW_USERS_PATTERN: [NEW_USERS_PATTERN]
-    depends_on:
-      - init
-
-
-  mysql:
-    build:
-      dockerfile: Dockerfile-mysql
-    ports:
-      - '0:3306'
-    volumes:
-      - type: volume
-        source: shared-volume
-        target: /docker-entrypoint-initdb.d
-        volume:
-          subpath: graphdb-project/mysql/init
-      - type: volume
-        source: shared-volume
-        target: /docker-entrypoint-startdb.d
-        volume:
-          subpath: graphdb-project/mysql/start
-      - type: volume
-        source: shared-volume
-        target: /graphdb-project
-        volume:
-          subpath: graphdb-project
-    environment:
-      - MYSQL_Database=database
-      - MYSQL_ROOT_PASSWORD=root
-      - BITNAMI_DEBUG=true
-    stop_grace_period: 30s
-    networks:
-      - graphdbnetwork
-    depends_on:
-      - init
-
-
-volumes:
-  shared-volume:
-    name: "[VOLUME_NAME]"
-    external: true
-  mysql:
-
-networks:
-  graphdbnetwork:
-```
-<br>
-
-_Before running the docker compose command, you must set up a file structure in the volume. You can find it the in the files you imported from the repository. It's named "graphdb-project.zip". \
-You must unzip it at the root of the volume. \
-<br>
-_Finally you can run : \
-```docker-compose up```
-
-# By using the images from Docker Hub
+_Refer to the [Use the project](#use-the-project) to run the stack.
+## By using the images from Docker Hub
 There's no need to clone the repository. \
 You must create your volume and set up the file structur as in the **By cloning repository** section. \
-And you just need to use this Docker compose file and setting the variables inside :
+And you just need to use this Docker compose file :
 ```
 services:
   init:
@@ -201,10 +102,9 @@ networks:
   graphdbnetwork:
 ```
 
-_Finally you can run : \
-```docker-compose up```
+_Refer to the [Use the project](#use-the-project) to run the stack.
 
-# By using Portainer Templates
+## By using Portainer Templates
 _First you need to create the template, by going through **Templates > Custom > Add Custom Template**. \
 
 <img width="817" alt="image" src="https://github.com/user-attachments/assets/51d3fa8a-1f00-40a6-b2d8-4e1c5cedcd27" />
@@ -301,7 +201,21 @@ networks:
 ```
 Set up the your template title and description, and then the docker compose variables name, description and default value in **Variable definition**.
 Set up the **Access Control** and then you can press **Create custom template**. \
-<br>
-You can now create your stack by going through **Templates > Custom > GraphDB**. \
+# Use the project
+## From Portainer 
+You can create a new stack based on the GraphDB template by going through **Templates > Custom > GraphDB**. \
 <br>
 <img width="424" alt="image" src="https://github.com/user-attachments/assets/521b344b-c5d3-4855-9503-25ef4508682e" />
+## Not from Portainer
+If you imported the project by cloning the repository, or using Docker compose with Docker Hub stored images, you must set up the variables inside the Docker Compose file. \
+The variable, that you must modify are : NUMBER_OF_USERS, NEW_USERS_PATTERN, and VOLUME_NAME. \
+Now you can use ```docker compose up```.
+# Variables 
+## NUMBER_OF_USERS
+This variable is used to define how many GraphDB users will be created during the set up. \ 
+The default value is "20"
+## NEW_USERS_PATTERN
+This variable is the pattern used to create the new GraphDB users. The "#" character is replaced by an incremental value. For example if you create 2 users with the pattern "users#", user01 and user02 will be created. \
+The default value is "user#".
+## VOLUME_NAME
+It is the name of the used volume for the project. Even though it has a default value that is "volume_name", the volume referenced in the docker compose must exists. So it's needed to use the name that you used to create your volume or an error will occur. 
