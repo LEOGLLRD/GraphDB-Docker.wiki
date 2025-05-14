@@ -109,7 +109,7 @@ _First you need to create the template, by going through **Templates > Custom > 
 
 <img width="817" alt="image" src="https://github.com/user-attachments/assets/51d3fa8a-1f00-40a6-b2d8-4e1c5cedcd27" />
 <br><br>
- Then in the **Web Editor** past the following docker compose : <br> <br>
+ Then in the **Web Editor** past the following docker-compose.yml : <br> <br>
 
 ```
 services:
@@ -209,7 +209,7 @@ You can create a new stack based on the GraphDB template by going through **Temp
 ## Not from Portainer
 If you imported the project by cloning the repository, or using Docker compose with Docker Hub stored images, you must set up the variables inside the Docker Compose file. \
 The variable, that you must modify are : NUMBER_OF_USERS, NEW_USERS_PATTERN, and VOLUME_NAME. \
-Now you can use ```docker compose up```.
+Now you can use ```docker-compose up```.
 # Variables 
 ## NUMBER_OF_USERS
 This variable is used to define how many GraphDB users will be created during the set up. \ 
