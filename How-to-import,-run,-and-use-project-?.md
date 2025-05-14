@@ -203,6 +203,8 @@ Set up your template title and description, and then the docker compose variable
 Refer to [VARIABLES](#variables) section in order to understand the meanings of those variables. <br>
 Set up the **Access Control** and then you can press **Create custom template**. <br>
 # Run the project
+## Before running the stack
+Before running the stack, it excepts the volume to be properly set up. More precisely it excepts a precise file structur. You must deposit at the root of your volume the extraction of the following archive : [graphdb-project.zip](https://github.com/LEOGLLRD/GraphDB-Docker/archive/refs/heads/several-services-dockercompose.zip)
 ## From Portainer 
 You can create a new stack based on the GraphDB template by going through **Templates > Custom > GraphDB**. \
 <br>
@@ -224,4 +226,9 @@ It is the name of the used volume for the project. Even though it has a default 
 Now you can use ```docker-compose up```.
 
 # Use the project
-As
+## GraphDB
+You can directly access to GraphDB through a web browser with the address and the port that you can find on Portainer for the container. If you are not using Portainer you can get the address and the port by using the command ```docker port <graphdb-container-name>```. Once on GraphDB, log in as Admin or user and enjoy ! <br>
+<br>
+In GraphDB there are two kind of users : The Admin and the others. Admin has all the rights, and each other user, has all the rights on his repository. They cannot create new repository, and it can be annoying. To enable them to create repositories—particularly OnTop repositories and custom ruleset repositories—the Python container has been modified. It now offers two web forms to facilitate these actions. 
+
+## Python 
