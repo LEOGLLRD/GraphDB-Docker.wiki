@@ -1,17 +1,17 @@
 # Import the project
 
 ## By cloning the repository
-_First clone the repository locally : \
-```git clone https://github.com/LEOGLLRD/GraphDB-Docker.git``` \
-Or download it : [GraphDB-Docker](https://github.com/LEOGLLRD/GraphDB-Docker/archive/refs/heads/several-services-dockercompose.zip) \
+_First clone the repository locally : <br>
+```git clone https://github.com/LEOGLLRD/GraphDB-Docker.git``` <br>
+Or download it : [GraphDB-Docker](https://github.com/LEOGLLRD/GraphDB-Docker/archive/refs/heads/several-services-dockercompose.zip) <br>
 <br>
-_Create the volume that will be used for the project : \
-```docker volume create [VOLUME_NAME]``` \
+_Create the volume that will be used for the project : <br>
+```docker volume create [VOLUME_NAME]``` <br>
 <br>
 _Refer to the [Use the project](#use-the-project) to run the stack.
 ## By using the images from Docker Hub
-There's no need to clone the repository. \
-You must create your volume and set up the file structur as in the **By cloning repository** section. \
+There's no need to clone the repository. <br>
+You must create your volume and set up the file structur as in the **By cloning repository** section. <br>
 And you just need to use this Docker compose file :
 ```
 services:
@@ -105,7 +105,7 @@ networks:
 _Refer to the [Use the project](#use-the-project) to run the stack.
 
 ## By using Portainer Templates
-_First you need to create the template, by going through **Templates > Custom > Add Custom Template**. \
+_First you need to create the template, by going through **Templates > Custom > Add Custom Template**. <br>
 
 <img width="817" alt="image" src="https://github.com/user-attachments/assets/51d3fa8a-1f00-40a6-b2d8-4e1c5cedcd27" />
 <br><br>
@@ -199,23 +199,29 @@ volumes:
 networks:
   graphdbnetwork:
 ```
-Set up the your template title and description, and then the docker compose variables name, description and default value in **Variable definition**.
-Set up the **Access Control** and then you can press **Create custom template**. \
-# Use the project
+Set up your template title and description, and then the docker compose variables name, description and default value in **Variable definition**. <br>
+Refer to [VARIABLES](#variables) section in order to understand the meanings of those variables. <br>
+Set up the **Access Control** and then you can press **Create custom template**. <br>
+# Run the project
 ## From Portainer 
 You can create a new stack based on the GraphDB template by going through **Templates > Custom > GraphDB**. \
 <br>
 <img width="424" alt="image" src="https://github.com/user-attachments/assets/521b344b-c5d3-4855-9503-25ef4508682e" />
 ## Not from Portainer
-If you imported the project by cloning the repository, or using Docker compose with Docker Hub stored images, you must set up the variables inside the Docker Compose file. \
-The variable, that you must modify are : NUMBER_OF_USERS, NEW_USERS_PATTERN, and VOLUME_NAME. \
-Now you can use ```docker-compose up```.
-# Variables 
-## NUMBER_OF_USERS
-This variable is used to define how many GraphDB users will be created during the set up. \ 
+If you imported the project by cloning the repository, or using Docker compose with Docker Hub stored images, you must set up the variables inside the Docker Compose file. <br>
+The variable, that you must modify are : NUMBER_OF_USERS, NEW_USERS_PATTERN, and VOLUME_NAME. 
+### Variables
+#### NUMBER_OF_USERS
+This variable is used to define how many GraphDB users will be created during the set up. <br> 
 The default value is "20"
-## NEW_USERS_PATTERN
-This variable is the pattern used to create the new GraphDB users. The "#" character is replaced by an incremental value. For example if you create 2 users with the pattern "users#", user01 and user02 will be created. \
+#### NEW_USERS_PATTERN
+This variable is the pattern used to create the new GraphDB users. The "#" character is replaced by an incremental value. For example if you create 2 users with the pattern "users#", user01 and user02 will be created. <br>
 The default value is "user#".
-## VOLUME_NAME
+#### VOLUME_NAME
 It is the name of the used volume for the project. Even though it has a default value that is "volume_name", the volume referenced in the docker compose must exists. So it's needed to use the name that you used to create your volume or an error will occur. 
+
+<br><br>
+Now you can use ```docker-compose up```.
+
+# Use the project
+As
