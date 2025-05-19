@@ -227,7 +227,9 @@ Now you can use ```docker-compose up```.
 
 # Use the project
 You can directly access to GraphDB through a web browser with the address and the port that you can find on Portainer for the container. If you are not using Portainer you can get the address and the port by using the command ```docker port <graphdb-container-name>```. Once on GraphDB, log in as Admin or user and enjoy ! <br>
-The Admin's password can be found at the end of the logs of the Init container. Or in the volume at `/graphdb-project/python` inside the `config.ini` file, containing all the passwords of the different containers.
+The Admin's password can be found at the end of the logs of the Init container. Or in the volume at `/graphdb-project/python` inside the `config.ini` file, containing all the passwords of the different containers and some parameters (Do not modify any value directly in this file or you will break your stack). For the not admin users, their credentials depends on the Pattern you used to create them. If your pattern was `user#` and you set the number of users at 2, the credentials are (username, password) : 
+* `user01`, `user01`
+* `user02`, `user02`
 <br><br>
 In GraphDB there are two kind of users : The Admin and the others. Admin has all the rights, and each other user, has all the rights on his repository. They cannot create new repository, and it can be annoying. To enable them to create repositories—particularly OnTop repositories and custom ruleset repositories—the Python container has been modified. It now offers two web forms to facilitate these actions. 
 
