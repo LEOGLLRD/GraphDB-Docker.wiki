@@ -13,13 +13,11 @@ This container is the first launched, and is responsible for configuring all nec
 ### GraphDB
 This container is the second launched with MySQL one, and contains the GraphDB server. No more and no less.
 ### MySQL
-This container, is the second launched with GraphDB one, and it contains a Bitnami MySQL server. It's initialized with a GraphDB user. And every ```.sql``` file you put inside the volume path ```/graphdb-project/mysql/init```.
+This container, is the second launched with GraphDB one, and it contains a Bitnami MySQL server. It's initialized with a GraphDB user. And every `.sql` file you put inside the volume path `/graphdb-project/mysql/init`.
 ### Python
 This container is the last launched, and is used firstly to initialize the GraphDB server through its API. Finally it's used to create no repository on GraphDB with Django. 
 
 And an external volume containing a specifying structur that is given in each branch (except Main because it's deprecated). 
 
-
-
-## Custom Scripts
-You can place ```.py``` scripts inside the volume at ```/graphdb-project/python/scripts```, within the ```on_first_run``` or ```on_each_run``` directories. Scripts in ```on_first_run``` will execute only on the container's first run, while those in ```on_each_run``` will run each time the container starts. Make sure to follow the correct naming conventions, including the number specifying the order of running for each script.
+## Difference between branches
+The `several-services-dockercompose` and `no-depends_on` branches both produce the same outcome. The key distinction lies in their compatibility with different Docker versions: `several-services-dockercompose` utilizes healthchecks, which function only in recent Docker versions, while `no-depends_on` omits them, allowing it to work with older versions.
