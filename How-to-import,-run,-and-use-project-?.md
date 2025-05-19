@@ -232,8 +232,7 @@ The Admin's password can be found at the end of the logs of the Init container. 
 <br><br>
 In GraphDB there are two kind of users : The Admin and the others. Admin has all the rights, and each other user, has all the rights on his repository. They cannot create new repository, and it can be annoying. To enable them to create repositories—particularly OnTop repositories and custom ruleset repositories—the Python container has been modified. It now offers two web forms to facilitate these actions. 
 
-## Python 
-This containers hosts a Django service, used to permit to users to create repositories. As for GraphDB, use `docker port <graphdb-container-name>` to get the mapped port of the Django service. Django offers two pages : `<HOST>:<DJANGO-PORT>/customruleset` to create a new repository with a custom ruleset, 
+The Python container hosts a Django service, used to permit to users to create repositories. As for GraphDB, use `docker port <graphdb-container-name>` to get the mapped port of the Django service. Django offers two pages : `<HOST>:<DJANGO-PORT>/customruleset` to create a new repository with a custom ruleset, 
 
 <img width="509" alt="image" src="https://github.com/user-attachments/assets/d21465d5-b193-4bfc-bd66-52c3ab3f6204" />
 
