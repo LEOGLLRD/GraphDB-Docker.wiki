@@ -226,7 +226,6 @@ It is the name of the used volume for the project. Even though it has a default 
 Now you can use ```docker-compose up```.
 
 # Use the project
-## GraphDB
 You can directly access to GraphDB through a web browser with the address and the port that you can find on Portainer for the container. If you are not using Portainer you can get the address and the port by using the command ```docker port <graphdb-container-name>```. Once on GraphDB, log in as Admin or user and enjoy ! <br>
 The Admin's password can be found at the end of the logs of the Init container. Or in the volume at `/graphdb-project/python` inside the `config.ini` file, containing all the passwords of the different containers.
 <br><br>
