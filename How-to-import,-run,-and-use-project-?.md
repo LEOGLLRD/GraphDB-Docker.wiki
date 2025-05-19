@@ -222,13 +222,22 @@ The default value is "user#".
 #### VOLUME_NAME
 It is the name of the used volume for the project. Even though it has a default value that is "volume_name", the volume referenced in the docker compose must exists. So it's needed to use the name that you used to create your volume or an error will occur. 
 
-<br><br>
+<br>
 Now you can use ```docker-compose up```.
 
 # Use the project
 ## GraphDB
 You can directly access to GraphDB through a web browser with the address and the port that you can find on Portainer for the container. If you are not using Portainer you can get the address and the port by using the command ```docker port <graphdb-container-name>```. Once on GraphDB, log in as Admin or user and enjoy ! <br>
-<br>
+The Admin's password can be found at the end of the logs of the Init container. Or in the volume at `/graphdb-project/python` inside the `config.ini` file, containing all the passwords of the different containers.
+<br><br>
 In GraphDB there are two kind of users : The Admin and the others. Admin has all the rights, and each other user, has all the rights on his repository. They cannot create new repository, and it can be annoying. To enable them to create repositories—particularly OnTop repositories and custom ruleset repositories—the Python container has been modified. It now offers two web forms to facilitate these actions. 
 
 ## Python 
+This containers hosts a Django service, used to permit to users to create repositories. As for GraphDB, use `docker port <graphdb-container-name>` to get the mapped port of the Django service. Django offers two pages : `<HOST>:<DJANGO-PORT>/customruleset` to create a new repository with a custom ruleset, 
+
+<img width="509" alt="image" src="https://github.com/user-attachments/assets/d21465d5-b193-4bfc-bd66-52c3ab3f6204" />
+
+
+and `<HOST>:<DJANGO-PORT>/ontoprepo` to create a new Ontop repository.
+
+<img width="476" alt="image" src="https://github.com/user-attachments/assets/ebbbf0d1-f174-445b-b90f-a8e99326ab85" />
